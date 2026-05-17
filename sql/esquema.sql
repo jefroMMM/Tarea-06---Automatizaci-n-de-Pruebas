@@ -38,6 +38,14 @@ VALUES (
     'Profesor'
 );
 
+INSERT INTO usuario (nombre, correo, contrasena, rol)
+VALUES (
+    'Estudiante Prueba',
+    'Estudiante@prueba.com',
+    crypt('Estudiante', gen_salt('bf')),
+    'Estudiante'
+);
+
 INSERT INTO "Espacio" (nombre, "Primer_Hora_Disponible", "Ultima_Hora_Disponible", tipo, capacidad, estado)
 VALUES
 ('Salon A-101', '08:00', '18:00', 'Salon', 40, 'Activo'),

@@ -1,0 +1,2 @@
+selenium==4.21.0
+pyunitreport==0.1.4

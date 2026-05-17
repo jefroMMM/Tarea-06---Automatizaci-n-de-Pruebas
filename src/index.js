@@ -58,10 +58,17 @@ app.post('/api/usuarios', async (req, res) => {
     
     await pool.query(query, values);
 
-    await enviarCorreoBienvenida(correo, nombre, passwordTemporal);
+    let correoEnviado = true;
+    try {
+      await enviarCorreoBienvenida(correo, nombre, passwordTemporal);
+    } catch (emailError) {
+      correoEnviado = false;
+      console.error('Usuario creado, pero no se pudo enviar el correo:', emailError);
+    }
 
     res.status(201).json({ 
-      msg: "Usuario creado y correo enviado",
+      msg: correoEnviado ? "Usuario creado y correo enviado" : "Usuario creado, pero no se pudo enviar el correo",
+      correoEnviado,
       correo: correo
     });
   } catch (error) {
